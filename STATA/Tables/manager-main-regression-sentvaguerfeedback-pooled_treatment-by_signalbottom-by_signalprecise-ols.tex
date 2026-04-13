@@ -1,0 +1,33 @@
+{
+\begin{tabular}{l*{7}{S[table-format=-1.4]}}
+\hline\hline
+ & \multicolumn{3}{c}{Overall} & \multicolumn{2}{c}{Non-Instrumental} & \multicolumn{2}{c}{Instrumental} \\
+\cline{2-8}
+  & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} & \multicolumn{1}{c}{(5)} & \multicolumn{1}{c}{(6)} & \multicolumn{1}{c}{(7)} \\
+\hline
+\multicolumn{8}{l}{Dependent Variable: Advisor obscures feedback to advisee} \\
+Negative signal&       0.087\sym{**} &       0.097\sym{***}&       0.144\sym{***}&       0.137\sym{**} &       0.131\sym{**} &       0.042         &       0.079         \\
+            &     (0.036)         &     (0.036)         &     (0.054)         &     (0.054)         &     (0.054)         &     (0.047)         &     (0.049)         \\
+Precise signal&       0.180\sym{***}&       0.184\sym{***}&       0.163\sym{***}&       0.155\sym{***}&       0.156\sym{***}&       0.211\sym{***}&       0.229\sym{***}\\
+            &     (0.031)         &     (0.031)         &     (0.042)         &     (0.043)         &     (0.043)         &     (0.046)         &     (0.047)         \\
+Negative signal $\times$ Precise signal&      -0.068         &      -0.083\sym{*}  &      -0.087         &      -0.072         &      -0.077         &      -0.075         &      -0.117\sym{*}  \\
+            &     (0.048)         &     (0.048)         &     (0.070)         &     (0.069)         &     (0.070)         &     (0.066)         &     (0.068)         \\
+Instrumental feedback&      -0.008         &       0.002         &       0.016         &                     &                     &                     &                     \\
+            &     (0.024)         &     (0.025)         &     (0.044)         &                     &                     &                     &                     \\
+Negative signal $\times$ Instrumental&                     &                     &      -0.089         &                     &                     &                     &                     \\
+            &                     &                     &     (0.073)         &                     &                     &                     &                     \\
+Precise signal $\times$ Instrumental&                     &                     &       0.046         &                     &                     &                     &                     \\
+            &                     &                     &     (0.063)         &                     &                     &                     &                     \\
+\multirow{2}{*}{\shortstack[l]{Negative signal $\times$ Precise signal\\ \quad $\times$ Instrumental feedback}}&                     &                     &      -0.003         &                     &                     &                     &                     \\
+            &                     &                     &     (0.097)         &                     &                     &                     &                     \\
+Constant    &       0.110\sym{***}&       0.187\sym{**} &       0.184\sym{*}  &       0.105\sym{***}&       0.109         &       0.108\sym{***}&       0.314\sym{**} \\
+            &     (0.026)         &     (0.093)         &     (0.095)         &     (0.032)         &     (0.132)         &     (0.032)         &     (0.138)         \\
+
+Negative signal&       0.019         &       0.014         &       0.057         &       0.065         &       0.054         &      -0.033         &      -0.038         \\
+\quad + Negative signal $\times$ Precise signal&     (0.031)         &     (0.032)         &     (0.044)         &     (0.043)         &     (0.044)         &     (0.046)         &     (0.047)         \\
+\hline Controls&           N         &           Y         &           Y         &           N         &           Y         &           N         &           Y         \\
+Observations&     {1,241}         &     {1,241}         &     {1,241}         &       {637}         &       {637}         &       {604}         &       {604}         \\
+\(R^{2}\)   &       0.028         &       0.049         &       0.053         &       0.026         &       0.064         &       0.037         &       0.085         \\
+\hline\hline
+\end{tabular}
+}

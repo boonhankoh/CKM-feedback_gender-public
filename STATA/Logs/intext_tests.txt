@@ -1,0 +1,258 @@
+{smcl}
+{txt}{sf}{ul off}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}D:\Dropbox\University\Research\Projects\Feedback-Gender\Accepted Manuscript Files\Replication Package\STATA\Logs/intext_tests.txt
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res}18 Feb 2026, 13:57:23
+{txt}
+{com}. 
+. ********************************************************************************
+. **# IN-TEXT TESTS (NOT LINKED TO ANY FIGURE OR TABLE) **************************
+. ********************************************************************************
+. 
+. **# Section 3.2: Attrition rates by gender
+. 
+. macro drop _all
+{txt}
+{com}. 
+. use "Data/cleaned-main-worker", clear
+{txt}
+{com}. 
+. tab attrited gender, exact
+
+{text}Enumerating sample-space combinations:
+{text}stage 3:{col 11}enumerations = 1
+{text}stage 2:{col 11}enumerations = 2
+{text}stage 1:{col 11}enumerations = 0
+
+   Did not {c |}   Gender: =1 if female; =0 if
+return for {c |}      male; =-1 if nonbinary
+    Part 2 {c |} Non-binar       Male     Female {c |}     Total
+{hline 11}{c +}{hline 33}{c +}{hline 10}
+         0 {c |}{res}         3        597        599 {txt}{c |}{res}     1,199 
+{txt}         1 {c |}{res}         1         53         52 {txt}{c |}{res}       106 
+{txt}{hline 11}{c +}{hline 33}{c +}{hline 10}
+     Total {c |}{res}         4        650        651 {txt}{c |}{res}     1,305 
+
+{txt}           Fisher's exact =                 {res}0.359
+{txt}
+{com}. 
+. ********************************************************************************
+. ********************************************************************************
+. 
+. **# Section 5.2 and Footnote 11: Recall of advisee's gender
+. 
+. macro drop _all
+{txt}
+{com}. use "Data/cleaned-main-manager", clear
+{txt}
+{com}. drop if signalcat==7
+{txt}(74 observations deleted)
+
+{com}. 
+. gen attncheckgender_corr= attncheckgender==workergender
+{txt}
+{com}. tab attncheckgender_corr
+
+{txt}attncheckge {c |}
+  nder_corr {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+          0 {c |}{res}         26        2.10        2.10
+{txt}          1 {c |}{res}      1,215       97.90      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,241      100.00
+{txt}
+{com}. 
+. tab attncheckgender_corr workergender, exact
+
+{text}Enumerating sample-space combinations:
+{text}stage 3:{col 11}enumerations = 1
+{text}stage 2:{col 11}enumerations = 0
+{text}stage 1:{col 11}enumerations = 0
+
+           {c |}  Worker's gender (=1 if female;
+attncheckg {c |}  =0 if male; =-1 if nonbinary)
+ender_corr {c |} Non-binar       Male     Female {c |}     Total
+{hline 11}{c +}{hline 33}{c +}{hline 10}
+         0 {c |}{res}         0         13         13 {txt}{c |}{res}        26 
+{txt}         1 {c |}{res}         4        614        597 {txt}{c |}{res}     1,215 
+{txt}{hline 11}{c +}{hline 33}{c +}{hline 10}
+     Total {c |}{res}         4        627        610 {txt}{c |}{res}     1,241 
+
+{txt}           Fisher's exact =                 {res}1.000
+{txt}
+{com}. 
+. ********************************************************************************
+. ********************************************************************************
+. 
+. **# Footnote 24: Second-order beliefs
+. 
+. macro drop _all
+{txt}
+{com}. use "Data/cleaned-main-manager", clear
+{txt}
+{com}. drop if signalcat==7
+{txt}(74 observations deleted)
+
+{com}. drop if workergender==-1
+{txt}(4 observations deleted)
+
+{com}. 
+. ranksum beliefworker_exp_prior_rank, by(workerfemale)
+
+{txt}Two-sample Wilcoxon rank-sum (Mann–Whitney) test
+
+workerfemale {c |}      Obs    Rank sum    Expected
+{hline 13}{c +}{hline 33}
+           0 {c |}{res}{col 17}    627{col 26}  370864.5{col 38}    388113
+           {txt}1 {c |}{res}{col 17}    610{col 26}  394838.5{col 38}    377590
+{txt}{hline 13}{c +}{hline 33}
+    Combined {c |}{res}{col 17}   1237{col 26}    765703{col 38}    765703
+
+{txt}Unadjusted variance{col 22}{res}  39458155
+{txt}Adjustment for ties{col 22}{res}   -180942
+{txt}{col 22}{hline 10}
+Adjusted variance{col 22}{res}  39277213
+
+{txt}H0: belief~k(wo~emale==0) = belief~k(wo~emale==1)
+{col 10}z = {res}{ralign 6:-2.752}
+{txt}{col 1}Prob > |z| = {res}{ralign 6:0.0059}
+{txt}
+{com}. ranksum beliefworker_exp_prior_rank if treatinst, by(workerfemale)
+
+{txt}Two-sample Wilcoxon rank-sum (Mann–Whitney) test
+
+workerfemale {c |}      Obs    Rank sum    Expected
+{hline 13}{c +}{hline 33}
+           0 {c |}{res}{col 17}    263{col 26}     73842{col 38}     79426
+           {txt}1 {c |}{res}{col 17}    340{col 26}    108264{col 38}    102680
+{txt}{hline 13}{c +}{hline 33}
+    Combined {c |}{res}{col 17}    603{col 26}    182106{col 38}    182106
+
+{txt}Unadjusted variance{col 22}{res}4500806.67
+{txt}Adjustment for ties{col 22}{res} -20026.05
+{txt}{col 22}{hline 10}
+Adjusted variance{col 22}{res}4480780.61
+
+{txt}H0: belief~k(wo~emale==0) = belief~k(wo~emale==1)
+{col 10}z = {res}{ralign 6:-2.638}
+{txt}{col 1}Prob > |z| = {res}{ralign 6:0.0083}
+
+{txt}Note: Exact p-value is not computed by default for sample sizes > 200.
+      Use option {bf:exact} to compute it.
+
+{com}. ranksum beliefworker_exp_prior_rank if !treatinst, by(workerfemale)
+
+{txt}Two-sample Wilcoxon rank-sum (Mann–Whitney) test
+
+workerfemale {c |}      Obs    Rank sum    Expected
+{hline 13}{c +}{hline 33}
+           0 {c |}{res}{col 17}    364{col 26}    113298{col 38}    115570
+           {txt}1 {c |}{res}{col 17}    270{col 26}     87997{col 38}     85725
+{txt}{hline 13}{c +}{hline 33}
+    Combined {c |}{res}{col 17}    634{col 26}    201295{col 38}    201295
+
+{txt}Unadjusted variance{col 22}{res}5200650.00
+{txt}Adjustment for ties{col 22}{res} -25288.63
+{txt}{col 22}{hline 10}
+Adjusted variance{col 22}{res}5175361.37
+
+{txt}H0: belief~k(wo~emale==0) = belief~k(wo~emale==1)
+{col 10}z = {res}{ralign 6:-0.999}
+{txt}{col 1}Prob > |z| = {res}{ralign 6:0.3179}
+
+{txt}Note: Exact p-value is not computed by default for sample sizes > 200.
+      Use option {bf:exact} to compute it.
+
+{com}. 
+. ranksum beliefworker_exp_prior_rank, by(treatinst)
+
+{txt}Two-sample Wilcoxon rank-sum (Mann–Whitney) test
+
+   treatinst {c |}      Obs    Rank sum    Expected
+{hline 13}{c +}{hline 33}
+Non-instrume {c |}{res}{col 17}    634{col 26}  381934.5{col 38}    392446
+{txt}Instrumental {c |}{res}{col 17}    603{col 26}  383768.5{col 38}    373257
+{txt}{hline 13}{c +}{hline 33}
+    Combined {c |}{res}{col 17}   1237{col 26}    765703{col 38}    765703
+
+{txt}Unadjusted variance{col 22}{res}  39440823
+{txt}Adjustment for ties{col 22}{res}-180862.52
+{txt}{col 22}{hline 10}
+Adjusted variance{col 22}{res}  39259960
+
+{txt}H0: belief~k(treati~t==Non-instrumental) = belief~k(treati~t==Instrumental)
+{col 10}z = {res}{ralign 6:-1.678}
+{txt}{col 1}Prob > |z| = {res}{ralign 6:0.0934}
+{txt}
+{com}. 
+. ********************************************************************************
+. ********************************************************************************
+. 
+. **# Section 7: Baseline competitive preferences
+. 
+. macro drop _all
+{txt}
+{com}. use "Data/cleaned-main-worker", clear
+{txt}
+{com}. drop if gender==-1
+{txt}(4 observations deleted)
+
+{com}. 
+. tab compchoice1
+
+{txt}Pre-feedbac {c |}
+          k {c |}
+competition {c |}
+     choice {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+ Piece rate {c |}{res}        567       47.41       47.41
+{txt}Competition {c |}{res}        629       52.59      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}      1,196      100.00
+{txt}
+{com}. tab compchoice1 if male
+
+{txt}Pre-feedbac {c |}
+          k {c |}
+competition {c |}
+     choice {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+ Piece rate {c |}{res}        257       43.05       43.05
+{txt}Competition {c |}{res}        340       56.95      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}        597      100.00
+{txt}
+{com}. tab compchoice1 if female
+
+{txt}Pre-feedbac {c |}
+          k {c |}
+competition {c |}
+     choice {c |}      Freq.     Percent        Cum.
+{hline 12}{c +}{hline 35}
+ Piece rate {c |}{res}        310       51.75       51.75
+{txt}Competition {c |}{res}        289       48.25      100.00
+{txt}{hline 12}{c +}{hline 35}
+      Total {c |}{res}        599      100.00
+{txt}
+{com}. tab compchoice1 female, exact
+
+{txt}Pre-feedbac {c |}
+          k {c |}
+competition {c |}        Female
+     choice {c |}         0          1 {c |}     Total
+{hline 12}{c +}{hline 22}{c +}{hline 10}
+ Piece rate {c |}{res}       257        310 {txt}{c |}{res}       567 
+{txt}Competition {c |}{res}       340        289 {txt}{c |}{res}       629 
+{txt}{hline 12}{c +}{hline 22}{c +}{hline 10}
+      Total {c |}{res}       597        599 {txt}{c |}{res}     1,196 
+
+{txt}           Fisher's exact =                 {res}0.003
+{txt}   1-sided Fisher's exact =                 {res}0.002
+{txt}
+{com}. 
+. ********************************************************************************
+. 
+. capture log close _all
+{smcl}
+{com}{sf}{ul off}
